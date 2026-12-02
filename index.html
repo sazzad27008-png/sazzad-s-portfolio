@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - Mahabub Alom</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .id-card {
+            background-color: #ffffff;
+            width: 340px;
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            text-align: center;
+        }
+        .header {
+            background-color: #1e3c72;
+            color: #ffffff;
+            padding: 18px 15px;
+        }
+        .header h2 {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .header p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: #dbe4ff;
+        }
+        .profile-img {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 4px solid #1e3c72;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            background-color: #e9ecef;
+        }
+        .content {
+            padding: 15px 25px 25px;
+        }
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin: 5px 0 15px;
+        }
+        .info-box {
+            background-color: #f4f7fc;
+            border-radius: 10px;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 15px;
+            color: #333333;
+            line-height: 1.8;
+            border-left: 4px solid #1e3c72;
+        }
+        .info-box strong {
+            color: #1e3c72;
+            display: inline-block;
+            width: 65px;
+        }
+        .upload-btn {
+            margin-top: 15px;
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #1e3c72;
+            color: white;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .upload-btn:hover {
+            background-color: #142850;
+        }
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="id-card">
+        <div class="header">
+            <h2>Rajshahi Cantonment School And College</h2>
+            <p>Rajshahi</p>
+        </div>
+
+        <!-- এখানে ডিফল্টভাবে আপনার নামের প্রথম অক্ষর থাকবে, ছবি সিলেক্ট করলে আপনার ছবি চলে আসবে -->
+        <img id="preview" src="https://ui-avatars.com/api/?name=Mahabub+Alom&background=1e3c72&color=fff&size=200" alt="Mahabub Alom" class="profile-img">
+
+        <div class="content">
+            <h1 class="name">Mahabub Alom</h1>
+            
+            <div class="info-box">
+                <div><strong>Roll:</strong> 172</div>
+                <div><strong>Form:</strong> Kadam</div>
+                <div><strong>Class:</strong> XI</div>
+            </div>
+
+            <!-- গ্যালারি বা কম্পিউটার থেকে সরাসরি ছবি বসানোর বাটন -->
+            <label for="fileInput" class="upload-btn">📷 আপনার ছবি সিলেক্ট করুন</label>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+</body>
+</html>
